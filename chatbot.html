@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat Empático - Mentea</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="chat-page">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html" class="logo-link">
+                <div class="logo-small">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <span>Mentea</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="chatbot.html" class="nav-link active">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </a>
+            <a href="emociones.html" class="nav-link">
+                <i class="fas fa-heart"></i>
+                <span>Emociones</span>
+            </a>
+            <div class="nav-user">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-dropdown">
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="chat-container">
+        <aside class="chat-sidebar">
+            <div class="sidebar-header">
+                <h3>Conversaciones</h3>
+                <button class="btn btn-icon" onclick="newChat()" title="Nueva conversación">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            <div class="conversation-list" id="conversationList">
+                <div class="conversation-item active">
+                    <div class="conv-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="conv-info">
+                        <h4>Chat de bienvenida</h4>
+                        <p>Haz clic para empezar...</p>
+                    </div>
+                    <span class="conv-time">Ahora</span>
+                </div>
+            </div>
+            
+            <div class="quick-topics">
+                <h4>Temas rápidos</h4>
+                <div class="topic-chips">
+                    <button class="chip" onclick="sendQuickMessage('Me siento ansioso hoy')">
+                        <i class="fas fa-wind"></i> Ansiedad
+                    </button>
+                    <button class="chip" onclick="sendQuickMessage('Necesito motivación')">
+                        <i class="fas fa-rocket"></i> Motivación
+                    </button>
+                    <button class="chip" onclick="sendQuickMessage('No puedo dormir bien')">
+                        <i class="fas fa-moon"></i> Sueño
+                    </button>
+                    <button class="chip" onclick="sendQuickMessage('Me siento triste')">
+                        <i class="fas fa-cloud-rain"></i> Tristeza
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="chat-main">
+            <div class="chat-header">
+                <div class="chat-title">
+                    <div class="bot-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="bot-info">
+                        <h2>Mentea Bot</h2>
+                        <span class="status online">
+                            <span class="status-dot"></span>
+                            En línea
+                        </span>
+                    </div>
+                </div>
+                <div class="chat-actions">
+                    <button class="btn btn-icon" onclick="clearChat()" title="Limpiar chat">
+                        <i class="fas fa-trash-alt"></i>
+                    </button>
+                    <button class="btn btn-icon" onclick="exportChat()" title="Exportar conversación">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            <p>¡Hola! 👋 Soy Mentea, tu compañero de bienestar emocional.</p>
+                            <p>Estoy aquí para escucharte sin juicios y apoyarte en tu camino hacia el bienestar. Puedes contarme cómo te sientes, qué te preocupa, o simplemente charlar.</p>
+                            <p>¿Cómo te sientes hoy? 💚</p>
+                        </div>
+                        <div class="message-time">Ahora</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="typing-indicator" id="typingIndicator" style="display: none;">
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+                <div class="input-wrapper">
+                    <button class="btn btn-icon emoji-btn" onclick="toggleEmojiPicker()">
+                        <i class="fas fa-smile"></i>
+                    </button>
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Escribe cómo te sientes..." 
+                        rows="1"
+                        onkeydown="handleKeyDown(event)"
+                        oninput="autoResize(this)"
+                    ></textarea>
+                    <button class="btn btn-primary send-btn" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="emoji-picker" id="emojiPicker">
+                    <div class="emoji-grid">
+                        <span onclick="addEmoji('😊')">😊</span>
+                        <span onclick="addEmoji('😢')">😢</span>
+                        <span onclick="addEmoji('😔')">😔</span>
+                        <span onclick="addEmoji('😰')">😰</span>
+                        <span onclick="addEmoji('😌')">😌</span>
+                        <span onclick="addEmoji('🥰')">🥰</span>
+                        <span onclick="addEmoji('😤')">😤</span>
+                        <span onclick="addEmoji('😴')">😴</span>
+                        <span onclick="addEmoji('💪')">💪</span>
+                        <span onclick="addEmoji('❤️')">❤️</span>
+                        <span onclick="addEmoji('💚')">💚</span>
+                        <span onclick="addEmoji('🙏')">🙏</span>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        const user = JSON.parse(localStorage.getItem('menteaUser'));
+        if (!user) {
+            window.location.href = 'index.html';
+        }
+
+        let chatHistory = JSON.parse(localStorage.getItem('menteaChat')) || [];
+
+        function loadChatHistory() {
+            const container = document.getElementById('chatMessages');
+            chatHistory.forEach(msg => {
+                appendMessage(msg.type, msg.text, false);
+            });
+            scrollToBottom();
+        }
+        
+        async function sendMessage() {
+    const input = document.getElementById('messageInput');
+    const text = input.value.trim();
+    
+    if (!text) return;
+    
+    appendMessage('user', text);
+    saveMessage('user', text);
+    
+    input.value = '';
+    autoResize(input);
+    
+    showTyping();
+    
+    try {
+        const response = await fetch('api/chatbot.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ mensaje: text })
+        });
+
+        const data = await response.json();
+
+        hideTyping();
+
+        if (data.success) {
+            appendMessage('bot', data.respuesta);
+            saveMessage('bot', data.respuesta);
+        } else {
+            appendMessage('bot', 'Error: ' + data.error);
+        }
+
+    } catch (error) {
+        hideTyping();
+        appendMessage('bot', 'Error de conexión con el servidor.');
+        console.error(error);
+    }
+}
+        
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function appendMessage(type, text, scroll = true) {
+            const container = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}-message`;
+
+            const time = new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+
+            if (type === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="message-content">
+                        <div class="message-text">
+                            <p>${escapeHtml(text)}</p>
+                        </div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                    <div class="message-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="message-text">
+                            ${formatBotMessage(text)}
+                        </div>
+                        <div class="message-time">${time}</div>
+                    </div>
+                `;
+            }
+            
+            container.appendChild(messageDiv);
+            if (scroll) scrollToBottom();
+        }
+        
+        function formatBotMessage(text) {
+            return text.split('\n').map(p => `<p>${escapeHtml(p)}</p>`).join('');
+        }
+        
+        function saveMessage(type, text) {
+            chatHistory.push({ type, text, timestamp: new Date().toISOString() });
+            localStorage.setItem('menteaChat', JSON.stringify(chatHistory));
+        }
+        
+        function showTyping() {
+            document.getElementById('typingIndicator').style.display = 'flex';
+            scrollToBottom();
+        }
+        
+        function hideTyping() {
+            document.getElementById('typingIndicator').style.display = 'none';
+        }
+        
+        function scrollToBottom() {
+            const container = document.getElementById('chatMessages');
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        function autoResize(textarea) {
+            textarea.style.height = 'auto';
+            textarea.style.height = Math.min(textarea.scrollHeight, 120) + 'px';
+        }
+        
+        function handleKeyDown(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        }
+        
+        function toggleEmojiPicker() {
+            const picker = document.getElementById('emojiPicker');
+            picker.classList.toggle('active');
+        }
+        
+        function addEmoji(emoji) {
+            const input = document.getElementById('messageInput');
+            input.value += emoji;
+            input.focus();
+            toggleEmojiPicker();
+        }
+        
+        function sendQuickMessage(text) {
+            document.getElementById('messageInput').value = text;
+            sendMessage();
+        }
+        
+        function newChat() {
+            if (confirm('¿Iniciar una nueva conversación? Se borrará el historial actual.')) {
+                chatHistory = [];
+                localStorage.removeItem('menteaChat');
+                location.reload();
+            }
+        }
+        
+        function clearChat() {
+            if (confirm('¿Limpiar todo el historial de chat?')) {
+                chatHistory = [];
+                localStorage.removeItem('menteaChat');
+                location.reload();
+            }
+        }
+        
+        function exportChat() {
+            const text = chatHistory.map(m => `[${m.type.toUpperCase()}]: ${m.text}`).join('\n\n');
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'mentea-chat-' + new Date().toISOString().split('T')[0] + '.txt';
+            a.click();
+            showNotification('Conversación exportada', 'success');
+        }
+        
+        loadChatHistory();
+    </script>
+</body>
+</html>

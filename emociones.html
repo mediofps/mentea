@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Emocional - Mentea</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="emotions-page">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <a href="index.html" class="logo-link">
+                <div class="logo-small">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <span>Mentea</span>
+            </a>
+        </div>
+        <div class="nav-links">
+            <a href="chatbot.html" class="nav-link">
+                <i class="fas fa-comments"></i>
+                <span>Chat</span>
+            </a>
+            <a href="emociones.html" class="nav-link active">
+                <i class="fas fa-heart"></i>
+                <span>Emociones</span>
+            </a>
+            <div class="nav-user">
+                <div class="user-avatar" id="userAvatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-dropdown">
+                    <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="emotions-container">
+        <header class="emotions-header">
+            <div class="header-content">
+                <h1>Tu Registro Emocional</h1>
+                <p class="current-date" id="currentDate"></p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="streakDays">0</span>
+                        <span class="stat-label">Días seguidos</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="avgMood">-</span>
+                        <span class="stat-label">Promedio semanal</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="emotions-content">
+            <section class="daily-checkin">
+                <div class="section-header">
+                    <h2><i class="fas fa-sun"></i> ¿Cómo te sientes hoy?</h2>
+                </div>
+                
+                <div class="mood-selector">
+                    <div class="mood-option" data-mood="1" onclick="selectMood(1)">
+                        <div class="mood-emoji">😢</div>
+                        <span>Muy mal</span>
+                    </div>
+                    <div class="mood-option" data-mood="2" onclick="selectMood(2)">
+                        <div class="mood-emoji">😔</div>
+                        <span>Mal</span>
+                    </div>
+                    <div class="mood-option" data-mood="3" onclick="selectMood(3)">
+                        <div class="mood-emoji">😐</div>
+                        <span>Regular</span>
+                    </div>
+                    <div class="mood-option" data-mood="4" onclick="selectMood(4)">
+                        <div class="mood-emoji">😊</div>
+                        <span>Bien</span>
+                    </div>
+                    <div class="mood-option" data-mood="5" onclick="selectMood(5)">
+                        <div class="mood-emoji">😄</div>
+                        <span>Muy bien</span>
+                    </div>
+                </div>
+
+                <div class="emotions-tags">
+                    <h4>¿Qué emociones sientes? (selecciona varias)</h4>
+                    <div class="tags-container">
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="feliz">
+                            <i class="fas fa-smile"></i> Feliz
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="triste">
+                            <i class="fas fa-sad-tear"></i> Triste
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="ansioso">
+                            <i class="fas fa-wind"></i> Ansioso
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="calmado">
+                            <i class="fas fa-peace"></i> Calmado
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="estresado">
+                            <i class="fas fa-mountain"></i> Estresado
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="agradecido">
+                            <i class="fas fa-pray"></i> Agradecido
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="frustrado">
+                            <i class="fas fa-angry"></i> Frustrado
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="esperanzado">
+                            <i class="fas fa-sun"></i> Esperanzado
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="cansado">
+                            <i class="fas fa-bed"></i> Cansado
+                        </button>
+                        <button class="emotion-tag" onclick="toggleTag(this)" data-emotion="motivado">
+                            <i class="fas fa-rocket"></i> Motivado
+                        </button>
+                    </div>
+                </div>
+
+                <div class="journal-entry">
+                    <h4><i class="fas fa-pen"></i> Notas del día (opcional)</h4>
+                    <textarea id="journalNote" placeholder="¿Qué pasó hoy? ¿Qué pensamientos tienes? Escribe libremente..."></textarea>
+                </div>
+
+                <button class="btn btn-primary btn-full" onclick="saveDailyCheckin()">
+                    <i class="fas fa-save"></i>
+                    <span>Guardar registro</span>
+                </button>
+            </section>
+
+            <section class="weekly-stats">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-week"></i> Tu Semana</h2>
+                    <div class="week-navigation">
+                        <button class="btn btn-icon" onclick="changeWeek(-1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <span id="weekLabel">Esta semana</span>
+                        <button class="btn btn-icon" onclick="changeWeek(1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+
+                <div class="week-summary">
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-label">Mejor día</span>
+                            <span class="summary-value" id="bestDay">-</span>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-label">Peor día</span>
+                            <span class="summary-value" id="worstDay">-</span>
+                        </div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="summary-info">
+                            <span class="summary-label">Emoción frecuente</span>
+                            <span class="summary-value" id="topEmotion">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="history-section">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Historial</h2>
+                </div>
+                <div class="history-list" id="historyList">
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        let selectedMood = null;
+        let selectedEmotions = [];
+        let emotionalData = JSON.parse(localStorage.getItem('menteaEmotions')) || {};
+        let currentWeekOffset = 0;
+        let weeklyChart = null;
+
+        const user = JSON.parse(localStorage.getItem('menteaUser'));
+        if (!user) {
+            window.location.href = 'index.html';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCurrentDate();
+            loadTodayData();
+            renderWeeklyChart();
+            renderHistory();
+            updateStats();
+        });
+
+        function updateCurrentDate() {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const date = new Date().toLocaleDateString('es-ES', options);
+            document.getElementById('currentDate').textContent = date.charAt(0).toUpperCase() + date.slice(1);
+        }
+
+        function selectMood(mood) {
+            selectedMood = mood;
+            document.querySelectorAll('.mood-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            document.querySelector(`[data-mood="${mood}"]`).classList.add('selected');
+        }
+
+        function toggleTag(btn) {
+            const emotion = btn.dataset.emotion;
+            btn.classList.toggle('selected');
+            
+            if (selectedEmotions.includes(emotion)) {
+                selectedEmotions = selectedEmotions.filter(e => e !== emotion);
+            } else {
+                selectedEmotions.push(emotion);
+            }
+        }
+
+        function saveDailyCheckin() {
+            if (!selectedMood) {
+                showNotification('Por favor selecciona cómo te sientes', 'error');
+                return;
+            }
+
+            const today = new Date().toISOString().split('T')[0];
+            const note = document.getElementById('journalNote').value;
+
+            emotionalData[today] = {
+                mood: selectedMood,
+                emotions: selectedEmotions,
+                note: note,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('menteaEmotions', JSON.stringify(emotionalData));
+            
+            showNotification('¡Registro guardado exitosamente! 💚', 'success');
+            
+            renderWeeklyChart();
+            renderHistory();
+            updateStats();
+        }
+
+        function loadTodayData() {
+            const today = new Date().toISOString().split('T')[0];
+            const todayData = emotionalData[today];
+            
+            if (todayData) {
+                selectMood(todayData.mood);
+                todayData.emotions.forEach(emotion => {
+                    const btn = document.querySelector(`[data-emotion="${emotion}"]`);
+                    if (btn) {
+                        btn.classList.add('selected');
+                        selectedEmotions.push(emotion);
+                    }
+                });
+                document.getElementById('journalNote').value = todayData.note || '';
+            }
+        }
+
+        function renderWeeklyChart() {
+            const ctx = document.getElementById('weeklyChart').getContext('2d');
+            const weekData = getWeekData();
+            
+            if (weeklyChart) {
+                weeklyChart.destroy();
+            }
+
+            weeklyChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+                    datasets: [{
+                        label: 'Estado de ánimo',
+                        data: weekData.moods,
+                        borderColor: '#2E7D32',
+                        backgroundColor: 'rgba(46, 125, 50, 0.1)',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4,
+                        pointBackgroundColor: '#2E7D32',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        pointHoverRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            min: 1,
+                            max: 5,
+                            ticks: {
+                                stepSize: 1,
+                                callback: function(value) {
+                                    const labels = ['', '😢', '😔', '😐', '😊', '😄'];
+                                    return labels[value];
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(0, 0, 0, 0.05)'
+                            }
+                        },
+                        x: {
+                            grid: {
+                                display: false
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+
+            updateWeekSummary(weekData);
+        }
+
+        function getWeekData() {
+            const moods = [null, null, null, null, null, null, null];
+            const emotions = [];
+            
+            const today = new Date();
+            const startOfWeek = new Date(today);
+            startOfWeek.setDate(today.getDate() - today.getDay() + 1 + (currentWeekOffset * 7));
+            
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(startOfWeek);
+                date.setDate(startOfWeek.getDate() + i);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                if (emotionalData[dateStr]) {
+                    moods[i] = emotionalData[dateStr].mood;
+                    emotions.push(...emotionalData[dateStr].emotions);
+                }
+            }
+
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            
+            if (currentWeekOffset === 0) {
+                document.getElementById('weekLabel').textContent = 'Esta semana';
+            } else if (currentWeekOffset === -1) {
+                document.getElementById('weekLabel').textContent = 'Semana pasada';
+            } else {
+                document.getElementById('weekLabel').textContent = 
+                    `${startOfWeek.getDate()}/${startOfWeek.getMonth()+1} - ${endOfWeek.getDate()}/${endOfWeek.getMonth()+1}`;
+            }
+
+            return { moods, emotions };
+        }
+
+        function changeWeek(direction) {
+            currentWeekOffset += direction;
+            renderWeeklyChart();
+        }
+
+        function updateWeekSummary(weekData) {
+            const days = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
+            
+            let bestDay = '-', worstDay = '-';
+            let bestMood = 0, worstMood = 6;
+            
+            weekData.moods.forEach((mood, i) => {
+                if (mood) {
+                    if (mood > bestMood) {
+                        bestMood = mood;
+                        bestDay = days[i];
+                    }
+                    if (mood < worstMood) {
+                        worstMood = mood;
+                        worstDay = days[i];
+                    }
+                }
+            });
+            
+            document.getElementById('bestDay').textContent = bestDay;
+            document.getElementById('worstDay').textContent = worstDay;
+            
+            if (weekData.emotions.length > 0) {
+                const emotionCounts = {};
+                weekData.emotions.forEach(e => {
+                    emotionCounts[e] = (emotionCounts[e] || 0) + 1;
+                });
+                const topEmotion = Object.entries(emotionCounts).sort((a, b) => b[1] - a[1])[0][0];
+                document.getElementById('topEmotion').textContent = topEmotion.charAt(0).toUpperCase() + topEmotion.slice(1);
+            }
+        }
+
+        function updateStats() {
+            let streak = 0;
+            const today = new Date();
+            
+            for (let i = 0; i < 365; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - i);
+                const dateStr = date.toISOString().split('T')[0];
+                
+                if (emotionalData[dateStr]) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+            
+            document.getElementById('streakDays').textContent = streak;
+            
+            const weekMoods = Object.values(emotionalData)
+                .filter(d => {
+                    const date = new Date(d.timestamp);
+                    const weekAgo = new Date();
+                    weekAgo.setDate(weekAgo.getDate() - 7);
+                    return date >= weekAgo;
+                })
+                .map(d => d.mood);
+            
+            if (weekMoods.length > 0) {
+                const avg = (weekMoods.reduce((a, b) => a + b, 0) / weekMoods.length).toFixed(1);
+                document.getElementById('avgMood').textContent = avg;
+            }
+        }
+
+        function renderHistory() {
+            const container = document.getElementById('historyList');
+            const entries = Object.entries(emotionalData)
+                .sort((a, b) => new Date(b[0]) - new Date(a[0]))
+                .slice(0, 10);
+            
+            if (entries.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <p>No hay registros aún. ¡Comienza a registrar tus emociones!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            const moodEmojis = ['', '😢', '😔', '😐', '😊', '😄'];
+            
+            container.innerHTML = entries.map(([date, data]) => {
+                const dateObj = new Date(date);
+                const formattedDate = dateObj.toLocaleDateString('es-ES', { 
+                    weekday: 'short', 
+                    day: 'numeric', 
+                    month: 'short' 
+                });
+                
+                return `
+                    <div class="history-item">
+                        <div class="history-date">
+                            <span class="day">${formattedDate.split(' ')[0]}</span>
+                            <span class="full-date">${formattedDate.split(' ').slice(1).join(' ')}</span>
+                        </div>
+                        <div class="history-mood">${moodEmojis[data.mood]}</div>
+                        <div class="history-emotions">
+                            ${data.emotions.map(e => `<span class="mini-tag">${escapeHtml(e)}</span>`).join('')}
+                        </div>
+                        ${data.note ? `
+                            <div class="history-note">
+                                <i class="fas fa-sticky-note"></i>
+                                <span>${escapeHtml(data.note.substring(0, 50))}${data.note.length > 50 ? '...' : ''}</span>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
